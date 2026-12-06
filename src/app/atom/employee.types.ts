@@ -1,6 +1,8 @@
 import { getStatus } from "@/common/generator/transitions";
 import { IBaseArchived, IBaseStatus } from "@/types";
 
+// access.role===admin
+
 export const EMP_DEPARTMENT = [
   "hr",
   "engineering",

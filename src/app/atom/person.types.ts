@@ -10,7 +10,7 @@ export interface IPersonFields {
   age: number;
   gender: TPersonGender;
   image: IBaseImage;
-  slug: string;
+  readonly slug: string;
   lockedUntil: Date;
   failedLoginAttempts: number;
   lastLoginAt: Date;
