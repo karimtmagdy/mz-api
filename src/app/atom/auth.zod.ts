@@ -65,21 +65,26 @@ export const forgotPassword = z
   .object({ email: z.email("Invalid email address").trim().toLowerCase() })
   .strict()
   .required();
+
 export const resetPassword = z.object({
   email: z.email("Invalid email address").trim().toLowerCase(),
 });
+
 export const OTP = z
   .object({
     code: z.string().length(6, "OTP code must be 6 digits"),
   })
   .required();
+
 export const verify2FA = z.object({
   token: z.string().length(6, "Token must be 6 digits"),
 });
+
 export const loginWith2FA = z.object({
   loginToken: z.string(),
   token2FA: z.string().length(6, "Token must be 6 digits"),
 });
+
 export const deleteAccount = z
   .object({
     password: z
@@ -89,6 +94,7 @@ export const deleteAccount = z
       .describe("enter your password"),
   })
   .required();
+
 export const deactivateAccount = z
   .object({
     password: z
@@ -124,3 +130,4 @@ export type TUpdateAccountEX = z.infer<typeof updateAccount>;
 export type TDeleteAccountEX = z.infer<typeof deleteAccount>;
 export type TDeactivateAccountEX = z.infer<typeof deactivateAccount>;
 // export const resetPassword  = register .extend({ params: z.object({ token: z.string() }) });
+// ResetPassInput

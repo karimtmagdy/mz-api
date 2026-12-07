@@ -10,5 +10,6 @@ export interface PersonFields {
   gender: PersonGender;
   readonly slug: string;
   type: TypePerson;
-  accountId: string;
+  // accountId: string;
+   portal: "internal"
 }
