@@ -53,7 +53,13 @@ export class SupplierProfileRepo implements ISupplierProfileRepository {
     const doc = await this.db
       .findOneAndUpdate(
         { accountId },
-        { $set: { ...data, accountId: new Types.ObjectId(accountId) } },
+        {
+          $set: { ...data, accountId: new Types.ObjectId(accountId) },
+          $unset:
+            data.supplierType === "company"
+              ? { fullName: 1 }
+              : { companyName: 1, taxId: 1, contactPerson: 1 },
+        },
         { new: true, runValidators: true },
       )
       .lean<SupplierProfileDocument>();
