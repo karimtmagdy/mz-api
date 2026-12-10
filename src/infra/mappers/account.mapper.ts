@@ -9,7 +9,6 @@ export class AccountMapper {
     const data: AccountProps = {
       username: doc.username,
       email: doc.email,
-      passwordHash: doc.passwordHash,
       type: doc.type,
       status: doc.status,
       failedLoginAttempts: doc.failedLoginAttempts,
