@@ -4,19 +4,21 @@ export type AccountType = (typeof ACCOUNT_TYPES)[number];
 export const ACCOUNT_STATUSES = ["active", "inactive"] as const;
 export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
+export const ACCOUNT_TRANSITIONS = {
+  active: ["inactive"],
+  inactive: ["active"],
+} as const;
+
 export interface AccountFields {
   email: string;
   passwordHash: string;
   type: AccountType;
-  status: AccountStatus;
 }
 
 export interface AccountProps extends AccountFields {
+  status: AccountStatus;
   isArchived: boolean;
   archivedAt: Date | null;
 }
 
-export type AccountPersistenceData = AccountFields & {
-  isArchived: boolean;
-  archivedAt: Date | null;
-};
+export type AccountPersistenceData = AccountProps;
