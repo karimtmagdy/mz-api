@@ -45,7 +45,7 @@ export class SupplierProfileRepo implements ISupplierProfileRepository {
     return doc ? SupplierProfileMapper.toDomain(doc) : null;
   }
 
-  async updateSupplierType(
+  async replaceByAccountId(
     accountId: string,
     data: Omit<SupplierProfileProps, "accountId">,
   ): Promise<SupplierProfileEntity | null> {
