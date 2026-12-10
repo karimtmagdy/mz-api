@@ -22,14 +22,20 @@ export class AccountRepo implements IAccountRepository {
       passwordHash,
       type: data.type,
     });
-    const saved = await this.db.findById(doc._id).select("+passwordHash").lean<AccountDocument>();
+    const saved = await this.db
+      .findById(doc._id)
+      .select("+passwordHash")
+      .lean<AccountDocument>();
     if (!saved) throw new Error("Account was created but could not be loaded");
     return AccountMapper.toDomain(saved);
   }
 
   async findById(id: string): Promise<AccountEntity | null> {
     if (!Types.ObjectId.isValid(id)) return null;
-    const doc = await this.db.findById(id).lean<AccountDocument>();
+    const doc = await this.db
+      .findById(id)
+      .select("+passwordHash")
+      .lean<AccountDocument>();
     return doc ? AccountMapper.toDomain(doc) : null;
   }
 
@@ -54,6 +60,7 @@ export class AccountRepo implements IAccountRepository {
     if (!Types.ObjectId.isValid(id)) return null;
     const doc = await this.db
       .findByIdAndUpdate(id, { $set: { status } }, { new: true, runValidators: true })
+      .select("+passwordHash")
       .lean<AccountDocument>();
     return doc ? AccountMapper.toDomain(doc) : null;
   }
