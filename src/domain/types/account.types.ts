@@ -14,7 +14,6 @@ export const ACCOUNT_TRANSITIONS = {
 export interface AccountFields {
   username: string;
   email: string;
-  passwordHash: string;
   type: AccountType;
 }
 
@@ -30,10 +29,8 @@ export interface AccountProps extends AccountFields {
 
 export interface AccountDocument extends AccountProps {
   readonly _id: Types.ObjectId;
+  /** Persisted credential hash; never exposed by the domain entity or presenter. */
+  passwordHash: string;
   readonly createdAt: Date;
   readonly updatedAt: Date;
 }
-
-export type AccountPersistenceData = Omit<AccountProps, "passwordHash"> & {
-  passwordHash?: string;
-};
