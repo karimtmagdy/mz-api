@@ -388,7 +388,7 @@ Permanently delete a category.
 
 ---
 
-### `PATCH /api/v1/categories/archive/:categoryId`
+#### `PATCH /categories/archive/:categoryId`
 
 Move a category to the archive.
 
@@ -404,7 +404,7 @@ Move a category to the archive.
 
 ---
 
-### `PATCH /api/v1/categories/restore/:categoryId`
+### `PATCH /categories/restore/:categoryId`
 
 Restore a category from the archive.
 
