@@ -1,3 +1,5 @@
+import { Types } from "mongoose";
+
 export const ACCOUNT_TYPES = ["customer", "employee", "supplier"] as const;
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 
@@ -10,6 +12,7 @@ export const ACCOUNT_TRANSITIONS = {
 } as const;
 
 export interface AccountFields {
+  username: string;
   email: string;
   passwordHash: string;
   type: AccountType;
@@ -17,8 +20,20 @@ export interface AccountFields {
 
 export interface AccountProps extends AccountFields {
   status: AccountStatus;
+  failedLoginAttempts: number;
+  lockedUntil: Date | null;
+  lastLoginAt: Date | null;
+  passwordChangedAt: Date | null;
   isArchived: boolean;
   archivedAt: Date | null;
 }
 
-export type AccountPersistenceData = AccountProps;
+export interface AccountDocument extends AccountProps {
+  readonly _id: Types.ObjectId;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+}
+
+export type AccountPersistenceData = Omit<AccountProps, "passwordHash"> & {
+  passwordHash?: string;
+};
