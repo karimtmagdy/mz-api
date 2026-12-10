@@ -28,7 +28,7 @@ const SupplierProfileDB = new Schema<SupplierProfileDocument>(
       trim: true,
       required: function () { return this.supplierType === "company"; },
     },
-    taxId: { type: String, trim: true, sparse: true },
+    taxId: { type: String, trim: true },
     contactPerson: { type: String, trim: true },
     phone: { type: String, required: true, trim: true },
     email: { type: String, trim: true, lowercase: true },
