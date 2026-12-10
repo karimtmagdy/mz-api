@@ -1,3 +1,5 @@
+import { Types } from "mongoose";
+
 export interface CustomerProfileFields {
   accountId: string;
   firstName: string;
@@ -5,4 +7,12 @@ export interface CustomerProfileFields {
   phone?: string;
 }
 
-export interface CustomerProfileProps extends CustomerProfileFields {}
+export interface CustomerProfileDocument {
+  readonly _id: Types.ObjectId;
+  accountId: Types.ObjectId;
+  firstName: string;
+  lastName: string;
+  phone?: string;
+  readonly createdAt: Date;
+  readonly updatedAt: Date;
+}
