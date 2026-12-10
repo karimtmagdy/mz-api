@@ -3,7 +3,11 @@ import {
   ISupplierProfileRepository,
   UpdateSupplierProfileData,
 } from "@/domain/interfaces/supplier-profile.repository";
-import { SupplierProfileDocument, SupplierProfileProps } from "@/domain/types/supplier-profile.types";
+import {
+  SupplierProfileDocument,
+  SupplierProfileInput,
+  SupplierProfileProps,
+} from "@/domain/types/supplier-profile.types";
 import { SupplierProfileEntity } from "@/domain/entities/supplier-profile.entity";
 import { SupplierProfileMapper } from "@/infra/mappers/supplier-profile.mapper";
 import { supplierProfileDB } from "@/infra/db/supplier-profile.db";
@@ -47,7 +51,7 @@ export class SupplierProfileRepo implements ISupplierProfileRepository {
 
   async replaceByAccountId(
     accountId: string,
-    data: Omit<SupplierProfileProps, "accountId">,
+    data: SupplierProfileInput,
   ): Promise<SupplierProfileEntity | null> {
     if (!Types.ObjectId.isValid(accountId)) return null;
     const doc = await this.db
