@@ -11,7 +11,6 @@ export class AccountEntity extends AggregateRoot<
 > {
   public readonly username: string;
   public readonly email: string;
-  public readonly passwordHash: string;
   public readonly type: AccountProps["type"];
   public failedLoginAttempts: number;
   public lockedUntil: Date | null;
@@ -36,7 +35,6 @@ export class AccountEntity extends AggregateRoot<
 
     this.username = params.data.username;
     this.email = params.data.email;
-    this.passwordHash = params.data.passwordHash;
     this.type = params.data.type;
     this.failedLoginAttempts = params.data.failedLoginAttempts;
     this.lockedUntil = params.data.lockedUntil;
