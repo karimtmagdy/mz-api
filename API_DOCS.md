@@ -388,7 +388,7 @@ Permanently delete a category.
 
 ---
 
-#### `PATCH /categories/archive/:categoryId`
+##### `PATCH /categories/archive/:categoryId`
 
 Move a category to the archive.
 
