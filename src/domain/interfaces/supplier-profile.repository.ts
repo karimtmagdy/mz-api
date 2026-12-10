@@ -1,7 +1,6 @@
 import { SupplierProfileEntity } from "@/domain/entities/supplier-profile.entity";
 import {
   SupplierProfileProps,
-  SupplierType,
 } from "@/domain/types/supplier-profile.types";
 
 export type UpdateSupplierProfileData = Partial<
@@ -16,8 +15,8 @@ export interface ISupplierProfileRepository {
     accountId: string,
     data: UpdateSupplierProfileData,
   ): Promise<SupplierProfileEntity | null>;
-  updateSupplierType(
+  replaceByAccountId(
     accountId: string,
-    supplierType: SupplierType,
+    data: Omit<SupplierProfileProps, "accountId">,
   ): Promise<SupplierProfileEntity | null>;
 }
