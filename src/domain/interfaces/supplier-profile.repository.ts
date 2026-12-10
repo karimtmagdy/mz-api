@@ -1,11 +1,11 @@
 import { SupplierProfileEntity } from "@/domain/entities/supplier-profile.entity";
 import {
+  SupplierProfileInput,
+  SupplierProfilePatch,
   SupplierProfileProps,
 } from "@/domain/types/supplier-profile.types";
 
-export type UpdateSupplierProfileData = Partial<
-  Omit<SupplierProfileProps, "accountId" | "supplierType">
->;
+export type UpdateSupplierProfileData = SupplierProfilePatch;
 
 export interface ISupplierProfileRepository {
   create(data: SupplierProfileProps): Promise<SupplierProfileEntity>;
@@ -17,6 +17,6 @@ export interface ISupplierProfileRepository {
   ): Promise<SupplierProfileEntity | null>;
   replaceByAccountId(
     accountId: string,
-    data: Omit<SupplierProfileProps, "accountId">,
+    data: SupplierProfileInput,
   ): Promise<SupplierProfileEntity | null>;
 }
