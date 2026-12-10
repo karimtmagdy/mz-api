@@ -23,16 +23,14 @@ export class SupplierAccountRepo implements ISupplierAccountRepository {
     data: CreateSupplierAccountData,
   ): Promise<{ account: AccountEntity; profile: SupplierProfileEntity }> {
     const session = await mongoose.startSession();
-    const passwordHash = await bcrypt.hash(
-      data.password,
-      Number(process.env.ROUND_SALT || 12),
-    );
-
-    let account: AccountEntity | null = null;
-    let profile: SupplierProfileEntity | null = null;
 
     try {
-      await session.withTransaction(async () => {
+      const result = await session.withTransaction(async () => {
+        const passwordHash = await bcrypt.hash(
+          data.password,
+          Number(process.env.ROUND_SALT || 12),
+        );
+
         const [accountDoc] = await this.accounts.create(
           [{
             username: data.username,
@@ -45,9 +43,6 @@ export class SupplierAccountRepo implements ISupplierAccountRepository {
 
         if (!accountDoc) throw new Error("Supplier account creation failed");
 
-        const accountObject = accountDoc.toObject() as AccountDocument;
-        account = AccountMapper.toDomain(accountObject);
-
         const [profileDoc] = await this.supplierProfiles.create(
           [{
             ...data.profile,
@@ -58,16 +53,18 @@ export class SupplierAccountRepo implements ISupplierAccountRepository {
 
         if (!profileDoc) throw new Error("Supplier profile creation failed");
 
-        profile = SupplierProfileMapper.toDomain(
-          profileDoc.toObject() as SupplierProfileDocument,
-        );
+        return {
+          account: AccountMapper.toDomain(
+            accountDoc.toObject() as AccountDocument,
+          ),
+          profile: SupplierProfileMapper.toDomain(
+            profileDoc.toObject() as SupplierProfileDocument,
+          ),
+        };
       });
 
-      if (!account || !profile) {
-        throw new Error("Supplier account transaction did not complete");
-      }
-
-      return { account, profile };
+      if (!result) throw new Error("Supplier account transaction did not complete");
+      return result;
     } finally {
       await session.endSession();
     }
