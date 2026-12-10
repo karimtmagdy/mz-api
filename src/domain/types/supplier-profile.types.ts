@@ -27,6 +27,18 @@ export type SupplierProfileProps =
   | IndividualSupplierProfile
   | CompanySupplierProfile;
 
+export type SupplierProfileInput = SupplierProfileProps extends infer T
+  ? T extends SupplierProfileProps
+    ? Omit<T, "accountId">
+    : never
+  : never;
+
+export type SupplierProfilePatch = SupplierProfileProps extends infer T
+  ? T extends SupplierProfileProps
+    ? Partial<Omit<T, "accountId" | "supplierType">>
+    : never
+  : never;
+
 export interface SupplierProfileDocument {
   readonly _id: Types.ObjectId;
   accountId: Types.ObjectId;
